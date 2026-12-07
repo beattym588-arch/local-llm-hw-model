@@ -1,0 +1,16 @@
+Parameter,Value,Basis
+UC1: concurrent sessions on the big model,1,Use case 1 runs 1 to 4 sessions.
+UC1: context per session (tokens),"32,768",Typical coding-agent working context.
+UC1: prompt length for time-to-first-token (tokens),"16,384",A long agent turn prefilled before the first output token.
+UC2: concurrent sessions,32,Use case 2: many sessions on a small model.
+UC2: context per session (tokens),"8,192",Shorter contexts for the many-session case.
+"KV cache precision factor (1 = BF16, 0.5 = 8-bit)",1,Scales every model's BF16 KV size.
+Fixed overhead per decode step (ms),1.5,"Kernel launches, sampling, scheduler."
+Extra overhead when a step touches both GPU and system RAM (ms),2,CPU/GPU hand-off in hybrid offload.
+MoE routing overhead per decode step (ms),3,Expert routing and gather/scatter.
+Pipeline per-hop software overhead (ms),0.2,Serialization and RPC per node boundary.
+Decode compute efficiency (fraction of peak TFLOPS),0.5,Only matters when a step is compute-bound.
+"Prefill compute efficiency, GPU or unified (fraction of peak)",0.35,Matrix-multiply efficiency in prompt processing.
+"Prefill compute efficiency, CPU (fraction of peak)",0.3,CPU path for experts left in system RAM.
+Prefill micro-batch (tokens),"2,048",Weights in system RAM stream over PCIe once per micro-batch.
+Multi-node prefill scaling efficiency,0.8,Prefill across N nodes runs at N x this x one node's rate.

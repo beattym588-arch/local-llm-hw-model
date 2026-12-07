@@ -1,0 +1,1 @@
+{"name":"local-llm-hw-model","private":true,"type":"module","scripts":{"test":"node --test test/*.test.js","sync":"node scripts/sync-sheet.mjs","serve":"python3 -m http.server 8000"}}

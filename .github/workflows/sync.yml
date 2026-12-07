@@ -1,0 +1,44 @@
+name: Sync data from the Google Sheet
+
+# Pulls the sheet's input tabs into data/ and commits any change, so git keeps
+# a price history. Run it from the Actions tab after editing the sheet, or wait
+# for the daily run.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 11 * * *'   # daily, 05:17 Central
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync-sheet.mjs
+      - run: npm test
+      - name: Commit if the data changed
+        id: commit
+        run: |
+          if git diff --quiet -- data/*.csv; then
+            echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/
+            git commit -m "Sync data from Google Sheet ($(date -u +%Y-%m-%d))"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start the deploy explicitly.
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local LLM hardware model</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main class="viz-root">
+  <header>
+    <h1>Local LLM hardware model</h1>
+    <p class="sub">Estimated decode speed, time to first token and many-session throughput for used and budget
+      hardware, from a memory-bandwidth model. Data last synced <span id="synced">…</span> from the
+      <a id="sheet-link" href="#">Google Sheet</a>. Estimates, not benchmarks: big MoE models run about
+      1.5–1.7× optimistic against the one real measurement checked.</p>
+  </header>
+
+  <section class="controls" aria-label="Assumptions">
+    <fieldset>
+      <legend>Use case 1: one big model</legend>
+      <label>Sessions <input id="uc1Sessions" type="number" min="1" max="8" step="1"></label>
+      <label>Context per session <input id="uc1Context" type="number" min="1024" step="1024"></label>
+      <label>Prompt for TTFT <input id="uc1Prompt" type="number" min="256" step="256"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Use case 2: many sessions</legend>
+      <label>Sessions <input id="uc2Sessions" type="number" min="1" max="256" step="1"></label>
+      <label>Context per session <input id="uc2Context" type="number" min="512" step="512"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Both</legend>
+      <label>KV cache
+        <select id="kvFactor"><option value="1">BF16</option><option value="0.5">8-bit</option><option value="0.25">4-bit</option></select>
+      </label>
+      <label>Budget ceiling ($) <input id="budget" type="number" min="0" step="100"></label>
+      <button id="reset" type="button">Reset to sheet values</button>
+    </fieldset>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2 id="matrix-title">Matrix</h2>
+      <label>Show
+        <select id="metric">
+          <option value="uc1tps">UC1 decode tok/s per session</option>
+          <option value="uc1agg">UC1 aggregate tok/s</option>
+          <option value="ttft">UC1 time to first token (s)</option>
+          <option value="uc2agg">UC2 aggregate tok/s</option>
+        </select>
+      </label>
+    </div>
+    <p class="caption" id="matrix-caption"></p>
+    <div class="scroll"><table id="matrix" class="matrix"></table></div>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>One model across systems</h2>
+      <label>Model <select id="model"></select></label>
+    </div>
+    <p class="caption">Click a column header to sort. Systems over the budget ceiling are dimmed.</p>
+    <div class="scroll"><table id="summary" class="summary"></table></div>
+  </section>
+
+  <section>
+    <h2>RAM prices</h2>
+    <p class="caption">Edit these in the sheet's RAM Prices tab; systems pick a row by key. Blank prices have not been checked.</p>
+    <div class="scroll"><table id="ram" class="summary"></table></div>
+  </section>
+
+  <footer>
+    <p>How it works: decode is memory-bound. Each step reads the hot weights, the routed experts the batch touches
+      (share 1 − (1 − a)<sup>B</sup> for B sessions) and the KV cache, split between the fast tier (VRAM or unified
+      memory) and system RAM in that priority. Tensor parallel divides the bytes by N and adds two all-reduces per
+      layer. Prefill is the slowest of GPU compute, streaming RAM-resident weights over PCIe once per micro-batch,
+      or the CPU computing its own experts. Source and tests: <a href="https://github.com/">GitHub repo</a>.</p>
+  </footer>
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

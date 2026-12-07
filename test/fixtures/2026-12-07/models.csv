@@ -1,0 +1,15 @@
+Model,Released,"Total params, excl. lookup table (B)",Params read per token (B),Params computed per token (B),Always-hot share of read params (est.),Lookup / n-gram table params (B),KV cache per token at BF16 (KB),KV read cap (tokens attended per step),Layer applications (TP all-reduce basis),Hidden size,Default weights bpw,Table bpw,AA Intelligence Index,AA index version,Notes and sources
+Qwen4-35B-A3B,"Dec 4, 2026",35,3,3,50%,20,20,"2,048",40,"2,048",4.5,6,25,"v5.0, approx.","35B MoE, ~3B active, 256 experts top-8 + 1 shared, 40 layers, hidden 2048. 20B n-gram embedding table on top. Sparse layers attend to at most 2,048 tokens. KV per token est. from Qwen3.6-35B-A3B."
+Inkling 2 Mini,"Nov 20, 2026",26.4,5.4,5.4,40%,0,32,"100,000,000",48,"3,072",4.5,6,20.1,v5.0,"26.4B total; middle 12 of 24 layers run 3 times, so 5.4B weight reads per token. 8 of 128 experts. Sliding-window + global GQA; ~32 KB/token est."
+Ergo 1.0 (1.1T),"Dec 1, 2026","1,100",55,55,30%,0,64,"100,000,000",64,"8,192",4.25,6,,,"Amazon. 1.1T total, 55B active, 64 layers, hidden 8192, MXFP4 (4.25 bpw). KV est. 64 KB/token."
+Qwen3.8-Flash-Next,Aug 2026,125,6,6,40%,51,24,"100,000,000",48,"3,072",4.5,6,40,v4.3.2,From the Pareto workbook. Layers and hidden size est. for the TP term only.
+Qwen3.6-35B-A3B,Apr 2026,35,3,3,50%,0,20,"100,000,000",40,"2,048",4.5,6,,,"35B total, 3B active, 256 experts 8 routed + 1 shared, KV 20 KiB/token BF16."
+gpt-oss-120b,Aug 2025,117,5.1,5.1,25%,0,36,"100,000,000",36,"2,880",4.25,6,,,"117B total, 5.1B active, MXFP4 experts. KV est. 36 KB/token."
+Inkling 2 Small,"Nov 4, 2026",594,17,17,30%,0,192,"100,000,000",48,"4,096",4.5,6,,,"594B total, 17B active, 8 of 384 experts, KV 192 KB/token."
+Dense 8B (reference),,8,8,8,100%,0,128,"100,000,000",32,"4,096",4.5,6,,,"Generic Llama-3-8B-shaped dense model: 32 layers, 128 KB/token."
+Qwen3.8-Flash-Next @4.0bpw,Aug 2026,125,6,6,40%,51,24,"100,000,000",48,"3,072",4,6,,,~4.0 bpw quant (Q4_K_S / IQ4_XS class).
+Qwen3.8-Flash-Next @3.25bpw,Aug 2026,125,6,6,40%,51,24,"100,000,000",48,"3,072",3.25,6,,,~3.25 bpw (IQ3-class) quant; fits a 64GB Mac with the GPU limit raised.
+DeepSeek-V4.1-Flash @IQ1_S (1.8bpw),Oct 2026,552,16,8,40%,196.6,20,"100,000,000",40,"5,120",1.77,4.5,39,v4.3.2,"552B backbone + 196.6B Engram table (mmap from SSD). Unsloth UD-IQ1_S, mean KLD 0.46."
+DeepSeek-V4.1-Flash @Q2_K_XL (2.9bpw),Oct 2026,552,16,8,40%,196.6,20,"100,000,000",40,"5,120",2.89,5.5,39,v4.3.2,"Unsloth UD-Q2_K_XL, near lossless on benchmarks, mean KLD 0.14."
+GLM-5.3-Flash @Q2_K_XL (2.7bpw),Aug 2026,320,18,18,40%,0,30,"2,048",45,"5,120",2.72,6,42,v4.3.2,"320B total, 18B active. Unsloth UD-Q2_K_XL 108.7GB; lowest quant worth using."
+GLM-5.3-Flash @Q3_K_XL (3.7bpw),Aug 2026,320,18,18,40%,0,30,"2,048",45,"5,120",3.69,6,42,v4.3.2,Unsloth UD-Q3_K_XL 147.5GB; mean KLD 0.16.
