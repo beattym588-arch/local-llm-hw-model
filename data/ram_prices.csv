@@ -1,11 +1,11 @@
 Key,Generation,Form factor,GB per stick,MT/s,$ per stick,Price type,Checked,$/GB,GB/s per channel,$ per GB/s (per stick),$ for 8 sticks,Source / notes
-DDR4 RDIMM 32GB 2666,DDR4,RDIMM,32,"2,666",95,"Lowest active BIN, used",2026-12-07,,,,,"Michael's eBay check, Dec 7 2026."
-DDR4 RDIMM 32GB 2133,DDR4,RDIMM,32,"2,133",110,"Lowest active BIN, used",2026-12-07,,,,,"Michael's eBay check, Dec 7 2026. Costs more than 2666 right now."
-DDR4 RDIMM 32GB 2400,DDR4,RDIMM,32,"2,400",,Not checked,,,,,,Enter the lowest active BIN.
-DDR4 RDIMM 32GB 2933,DDR4,RDIMM,32,"2,933",,Not checked,,,,,,Enter the lowest active BIN.
-DDR4 RDIMM 32GB 3200,DDR4,RDIMM,32,"3,200",160,Estimate (dealer quotes),2026-11-22,,,,,"$5/GB: DDR4-3200 RDIMM quoted $3.06-9.50/GB (aloinfousa.com; pcserverandparts.com, Nov 22 2026). Not rechecked on eBay."
-DDR4 SODIMM 32GB 3200,DDR4,SO-DIMM,32,"3,200",200,Estimate,2026-12-04,,,,,"~$200 for one 32GB laptop stick (ThinkPad evaluation, Dec 2026)."
-DDR4 UDIMM 16GB 3200,DDR4,UDIMM,16,"3,200",105,Retail listing,2026-10-15,,,,,"Silicon Power 2x16GB $210 (computingforgeeks.com, Oct 2026)."
-DDR5 UDIMM 32GB 5600,DDR5,UDIMM,32,"5,600",474.88,"Retail, cheapest per GB",2026-10-30,,,,,"$14.84/GB cheapest DDR5 desktop (computingforgeeks.com, Oct 30 2026)."
-DDR3 LRDIMM 32GB 1866,DDR3,LRDIMM,32,"1,866",,Not checked,,,,,,Needs LRDIMM support on the board (R720 OK).
-DDR3 RDIMM 16GB 1600,DDR3,RDIMM,16,"1,600",,Not checked,,,,,,2 sticks per channel (256GB in an R720) runs at 1600 or lower.
+DDR4 RDIMM 32GB 2666,DDR4,RDIMM,32,2666,$95.00,"Lowest active BIN, used",2026-12-07,$2.97,21.3,$4.45,$760.00,"Michael's eBay check, Dec 7 2026."
+DDR4 RDIMM 32GB 2133,DDR4,RDIMM,32,2133,$110.00,"Lowest active BIN, used",2026-12-07,$3.44,17.1,$6.45,$880.00,"Michael's eBay check, Dec 7 2026. Costs more than 2666 right now; price no longer follows speed."
+DDR4 RDIMM 32GB 2400,DDR4,RDIMM,32,2400,,Not checked,,,19.2,,,Enter the lowest active BIN. My earlier $56/stick ($1.75/GB) came from stale search snapshots and was too low.
+DDR4 RDIMM 32GB 2933,DDR4,RDIMM,32,2933,,Not checked,,,23.5,,,Enter the lowest active BIN.
+DDR4 RDIMM 32GB 3200,DDR4,RDIMM,32,3200,$160.00,Estimate (dealer quotes),2026-11-22,$5.00,25.6,$6.25,"$1,280.00","$5/GB carried over from the original EPYC rows: DDR4-3200 RDIMM quoted $3.06-9.50/GB (aloinfousa.com; pcserverandparts.com, Nov 22 2026). Not rechecked on eBay."
+DDR4 SODIMM 32GB 3200,DDR4,SO-DIMM,32,3200,$200.00,Estimate,2026-12-04,$6.25,25.6,$7.81,"$1,600.00","~$200 for one 32GB laptop stick (ThinkPad evaluation, Dec 2026). Replaces the earlier $5.28/GB (datacenterdisk.com tracker, Sep 2026) used for the mini PC rows."
+DDR4 UDIMM 16GB 3200,DDR4,UDIMM,16,3200,$105.00,Retail listing,2026-10-15,$6.56,25.6,$4.10,$840.00,"Silicon Power 2x16GB $210 (computingforgeeks.com, Oct 2026)."
+DDR5 UDIMM 32GB 5600,DDR5,UDIMM,32,5600,$474.88,"Retail, cheapest per GB",2026-10-30,$14.84,44.8,$10.60,"$3,799.04","$14.84/GB cheapest DDR5 desktop (computingforgeeks.com RAM prices, Oct 30 2026)."
+DDR3 LRDIMM 32GB 1866,DDR3,LRDIMM,32,1866,,Not checked,,,14.9,,,Enter the lowest active BIN. Needs LRDIMM support on the board (R720 OK).
+DDR3 RDIMM 16GB 1600,DDR3,RDIMM,16,1600,,Not checked,,,12.8,,,Enter the lowest active BIN. 2 sticks per channel (256GB in an R720) runs at 1600 or lower.

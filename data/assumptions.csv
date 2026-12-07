@@ -1,16 +1,22 @@
 Parameter,Value,Basis
-UC1: concurrent sessions on the big model,1,Use case 1 runs 1 to 4 sessions.
-UC1: context per session (tokens),"32,768",Typical coding-agent working context.
-UC1: prompt length for time-to-first-token (tokens),"16,384",A long agent turn prefilled before the first output token.
+UC1: concurrent sessions on the big model,1,"Use case 1 runs 1 to 4 sessions. Change to 2, 3 or 4 to see batched MoE decode."
+UC1: context per session (tokens),32768,Typical coding-agent working context.
+UC1: prompt length for time-to-first-token (tokens),16384,A long agent turn that must be prefilled before the first output token.
 UC2: concurrent sessions,32,Use case 2: many sessions on a small model.
-UC2: context per session (tokens),"8,192",Shorter contexts for the many-session case.
+UC2: context per session (tokens),8192,Shorter contexts for the many-session case.
 "KV cache precision factor (1 = BF16, 0.5 = 8-bit)",1,Scales every model's BF16 KV size.
-Fixed overhead per decode step (ms),1.5,"Kernel launches, sampling, scheduler."
-Extra overhead when a step touches both GPU and system RAM (ms),2,CPU/GPU hand-off in hybrid offload.
-MoE routing overhead per decode step (ms),3,Expert routing and gather/scatter.
-Pipeline per-hop software overhead (ms),0.2,Serialization and RPC per node boundary.
-Decode compute efficiency (fraction of peak TFLOPS),0.5,Only matters when a step is compute-bound.
-"Prefill compute efficiency, GPU or unified (fraction of peak)",0.35,Matrix-multiply efficiency in prompt processing.
+Fixed overhead per decode step (ms),1.5,"Kernel launches, sampling, scheduler. Rough."
+Extra overhead when a step touches both GPU and system RAM (ms),2,CPU/GPU hand-off in llama.cpp-style hybrid offload. Rough.
+MoE routing overhead per decode step (ms),3,"Expert routing and gather/scatter, matching the 3 ms used in the Pareto workbook. Applies to MoE models only."
+Pipeline per-hop software overhead (ms),0.2,"Serialization and RPC handling per node boundary, on top of link latency."
+Decode compute efficiency (fraction of peak TFLOPS),0.5,Only matters when a step becomes compute-bound (large batches).
+"Prefill compute efficiency, GPU or unified (fraction of peak)",0.35,Matrix-multiply efficiency during prompt processing.
 "Prefill compute efficiency, CPU (fraction of peak)",0.3,CPU path for experts left in system RAM.
-Prefill micro-batch (tokens),"2,048",Weights in system RAM stream over PCIe once per micro-batch.
+Prefill micro-batch (tokens),2048,Weights held in system RAM are streamed over PCIe once per micro-batch.
 Multi-node prefill scaling efficiency,0.8,Prefill across N nodes runs at N x this x one node's rate.
+,,
+How the model works,,
+"Decode is memory-bound: each step reads the hot weights (attention, shared experts, embeddings), the routed experts the batch touches, and the KV cache. Time = bytes in fast memory / fast bandwidth + bytes in system RAM / RAM bandwidth.",,
+"Placement fills the fast tier (VRAM, unified memory, or RAM on CPU-only nodes) in priority order: KV cache, then hot weights, then experts. Whatever does not fit goes to system RAM.",,
+"With B sessions, the share of routed experts read per step is 1 - (1 - a)^B, where a is the share of expert weights one token touches. MoE batching helps less than dense batching.",,
+"Tensor parallel (TP) divides bytes and compute by N and adds 2 all-reduces per layer: latency term 2(N-1) x link latency, bandwidth term 2(N-1)/N x hidden x 2 bytes x batch / link bandwidth.",,
