@@ -14,7 +14,7 @@ Decode compute efficiency (fraction of peak TFLOPS),0.5,Only matters when a step
 "Prefill compute efficiency, CPU (fraction of peak)",0.3,CPU path for experts left in system RAM.
 Prefill micro-batch (tokens),2048,Weights held in system RAM are streamed over PCIe once per micro-batch.
 Multi-node prefill scaling efficiency,0.8,Prefill across N nodes runs at N x this x one node's rate.
-,,
+Prompt cache hit rate on a warm agent turn (share of prompt reused),0.9,"Coding agents on hosted APIs read 89-96% of input tokens from cache (Requesty, Nov 2026). Locally, llama.cpp and MLX reuse a matching prefix of the KV cache while the session stays loaded. Used only for the warm-turn time to first token."
 How the model works,,
 "Decode is memory-bound: each step reads the hot weights (attention, shared experts, embeddings), the routed experts the batch touches, and the KV cache. Time = bytes in fast memory / fast bandwidth + bytes in system RAM / RAM bandwidth.",,
 "Placement fills the fast tier (VRAM, unified memory, or RAM on CPU-only nodes) in priority order: KV cache, then hot weights, then experts. Whatever does not fit goes to system RAM.",,
