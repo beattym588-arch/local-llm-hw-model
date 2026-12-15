@@ -17,8 +17,8 @@ Owned laptop: Core 7 155H 96GB + RTX 500 Ada 4GB,Laptop,Already owned,1,Single,I
 "ThinkPad P1 Gen 4 laptop, RTX 3080 16GB + 64GB DDR4",Laptop,Candidate,1,Single,In-box,0,0,16,90%,384,75%,60,1,64,8,51.2,70%,2,25,"$1,202",32,DDR4 SODIMM 32GB 3200,$6.25,-,-,180,"$1,402",14.4,288.0,56.0,35.8
 MacBook Pro M1 Max 64GB (32-core GPU),Unified,Candidate,1,Single,In-box,0,0,64,75%,400,70%,10.4,1,0,0,0,70%,0,0,"$1,200",0,,-,-,-,90,"$1,200",48.0,280.0,0.0,0.0
 "MacBook Pro M1 Max 64GB, GPU memory limit raised to 56GB",Unified,Candidate,1,Single,In-box,0,0,64,88%,400,70%,10.4,1,0,0,0,70%,0,0,"$1,200",0,,-,-,-,90,"$1,200",56.0,280.0,0.0,0.0
-"Dual Xeon E5-2680 v2 (Dell R720), 256GB 8ch DDR3, CPU only",DDR3 server,In budget,1,Single,In-box,0,0,256,94%,102.4,55%,2,1,0,0,0,70%,2,0,$270,0,,-,-,-,300,$270,240.6,56.3,0.0,0.0
-"Dual Xeon E5-2680 v2 (Dell R720), 256GB DDR3 + RTX 3060 12GB",DDR3 server + GPU,In budget,1,Single,In-box,0,0,12,90%,360,75%,51,1,256,8,102.4,55%,2,12,$300,0,,-,$286,-,500,$586,10.8,270.0,248.0,56.3
+"Dual Xeon E5-2680 v2 (Dell R720), 256GB 8ch DDR3, CPU only",DDR3 server,In budget,1,Single,In-box,0,0,256,94%,102.4,55%,2,1,0,0,0,70%,2,0,$270,256,DDR3 LRDIMM 32GB 1866,$1.25,-,-,300,$590,240.6,56.3,0.0,0.0
+"Dual Xeon E5-2680 v2 (Dell R720), 256GB DDR3 + RTX 3060 12GB",DDR3 server + GPU,In budget,1,Single,In-box,0,0,12,90%,360,75%,51,1,256,8,102.4,55%,2,12,$300,256,DDR3 LRDIMM 32GB 1866,$1.25,$286,-,500,$906,10.8,270.0,248.0,56.3
 "EPYC 7532, 256GB 8ch DDR4 + RTX 3060 12GB",Server + GPU,Above budget,1,Single,In-box,0,0,12,90%,360,75%,51,1,256,8,204.8,70%,8,25,"$1,500",256,DDR4 RDIMM 32GB 3200,$5.00,$286,-,450,"$3,066",10.8,270.0,248.0,143.4
 "EPYC 7532, 256GB 8ch DDR4-2666 + RTX 3060 12GB",Server + GPU,In budget (top end),1,Single,In-box,0,0,12,90%,360,75%,51,1,256,8,170.624,70%,8,25,"$1,500",256,DDR4 RDIMM 32GB 2666,$2.97,$286,-,450,"$2,546",10.8,270.0,248.0,119.4
 "Mac Studio M4 Max 64GB (40-core GPU), used",Unified,Candidate,1,Single,In-box,0,0,64,75%,546,70%,17.4,1,0,0,0,70%,0,0,"$2,586",0,,-,-,-,150,"$2,586",48.0,382.2,0.0,0.0
